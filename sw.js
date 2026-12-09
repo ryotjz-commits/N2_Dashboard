@@ -1,5 +1,5 @@
 /* N2 HOME PWA — stable app shell cache */
-const CACHE_NAME = "N2-home-pwa-r5-20261124";
+const CACHE_NAME = "N2-home-pwa-r6-20261209";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -14,6 +14,8 @@ const APP_SHELL = [
   "./css/refined.css",
   "./css/connection-mode.css",
   "./css/ui-refresh.css",
+  "./css/N2-sidebar.css",
+  "./js/sidebar.js",
   "./js/app.js",
   "./js/automation.js",
   "./js/connection-mode.js"
