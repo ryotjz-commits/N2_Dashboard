@@ -1,179 +1,8 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const API_URL = "https://n2.ryo-tjz.workers.dev";
-  const SESSION_KEY = "N2-home-session-token";
-  let authReady = false;
-  let authOverlay = null;
-
-  function readSessionToken() {
-    try { return localStorage.getItem(SESSION_KEY); }
-    catch (_) { return null; }
-  }
-
-  function clearSessionToken() {
-    try { localStorage.removeItem(SESSION_KEY); } catch (_) {}
-  }
-
-  function buildAuthUI() {
-    if (document.getElementById("N2AuthOverlay")) return;
-
-    const style = document.createElement("style");
-    style.textContent = `
-      #N2AuthOverlay{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(5,12,19,.88);backdrop-filter:blur(14px)}
-      #N2AuthOverlay[hidden]{display:none}
-      .N2-auth-card{width:min(100%,420px);padding:28px;border:1px solid rgba(120,160,185,.25);border-radius:22px;background:#122131;color:#edf5fb;box-shadow:0 24px 80px rgba(0,0,0,.38)}
-      .N2-auth-card h2{margin:0 0 8px;font-size:24px}.N2-auth-card p{color:#a9bac9;line-height:1.5;margin:0 0 20px}
-      .N2-auth-card label{display:block;margin:14px 0 6px;font-size:13px;color:#c8d7e3}
-      .N2-auth-card input{display:block;width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid #344b60;border-radius:11px;background:#0b1723;color:#fff;font:inherit;outline:none}
-      .N2-auth-card input:focus{border-color:#12b8d4;box-shadow:0 0 0 3px rgba(18,184,212,.15)}
-      .N2-auth-submit{width:100%;margin-top:20px;padding:13px;border:0;border-radius:11px;background:#08a9c9;color:#04151c;font-weight:800;font:inherit;cursor:pointer}
-      .N2-auth-submit:disabled{opacity:.6;cursor:wait}.N2-auth-switch{display:block;margin:16px auto 0;border:0;background:none;color:#64d7eb;text-decoration:underline;cursor:pointer;font:inherit}
-      #N2AuthMessage{min-height:20px;margin:12px 0 0;color:#ffb5a8;font-size:13px}
-      .N2-logout{margin-left:8px;border:1px solid currentColor;border-radius:9px;padding:8px 11px;background:transparent;color:inherit;font:inherit;font-size:12px;cursor:pointer}
-    `;
-    document.head.appendChild(style);
-
-    const overlay = document.createElement("section");
-    overlay.id = "N2AuthOverlay";
-    overlay.hidden = true;
-    overlay.innerHTML = `
-      <div class="N2-auth-card" role="dialog" aria-modal="true" aria-labelledby="N2AuthTitle">
-        <div style="font-size:12px;letter-spacing:2px;color:#55cde0;font-weight:800;margin-bottom:12px">N2 HOME · SECURE ACCESS</div>
-        <h2 id="N2AuthTitle">Masuk ke N2 HOME</h2>
-        <p id="N2AuthDescription">Gunakan username dan password untuk membuka dashboard rumah.</p>
-        <form id="N2AuthForm" autocomplete="on">
-          <label for="N2AuthUsername">Username</label>
-          <input id="N2AuthUsername" name="username" autocomplete="username" required minlength="3" maxlength="32">
-          <label for="N2AuthPassword">Password</label>
-          <input id="N2AuthPassword" name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128">
-          <div id="N2SetupSecretWrap" hidden>
-            <label for="N2SetupSecret">Setup Secret (hanya untuk pembuatan akun pertama)</label>
-            <input id="N2SetupSecret" type="password" autocomplete="off">
-          </div>
-          <button class="N2-auth-submit" id="N2AuthSubmit" type="submit">MASUK</button>
-          <div id="N2AuthMessage" role="status" aria-live="polite"></div>
-        </form>
-        <button class="N2-auth-switch" id="N2AuthMode" type="button">Pembuatan akun pertama</button>
-      </div>`;
-    document.body.appendChild(overlay);
-    authOverlay = overlay;
-
-    const form = overlay.querySelector("#N2AuthForm");
-    const modeButton = overlay.querySelector("#N2AuthMode");
-    const setupWrap = overlay.querySelector("#N2SetupSecretWrap");
-    const title = overlay.querySelector("#N2AuthTitle");
-    const description = overlay.querySelector("#N2AuthDescription");
-    const submit = overlay.querySelector("#N2AuthSubmit");
-    const message = overlay.querySelector("#N2AuthMessage");
-    let setupMode = false;
-
-    modeButton.addEventListener("click", () => {
-      setupMode = !setupMode;
-      setupWrap.hidden = !setupMode;
-      title.textContent = setupMode ? "Buat akun pemilik" : "Masuk ke N2 HOME";
-      description.textContent = setupMode
-        ? "Gunakan setup secret Worker untuk membuat akun pertama. Jangan bagikan secret ini."
-        : "Gunakan username dan password untuk membuka dashboard rumah.";
-      submit.textContent = setupMode ? "BUAT AKUN" : "MASUK";
-      modeButton.textContent = setupMode ? "Kembali ke login" : "Pembuatan akun pertama";
-      overlay.querySelector("#N2AuthPassword").setAttribute("autocomplete", setupMode ? "new-password" : "current-password");
-      message.textContent = "";
-    });
-
-    form.addEventListener("submit", async event => {
-      event.preventDefault();
-      message.textContent = "";
-      submit.disabled = true;
-      submit.textContent = setupMode ? "MEMBUAT AKUN..." : "MEMERIKSA...";
-      const username = overlay.querySelector("#N2AuthUsername").value.trim();
-      const password = overlay.querySelector("#N2AuthPassword").value;
-      const setupSecret = overlay.querySelector("#N2SetupSecret").value;
-      try {
-        const endpoint = setupMode ? "/api/auth/setup" : "/api/auth/login";
-        const payload = setupMode
-          ? { username, password, setup_secret: setupSecret }
-          : { username, password };
-        const response = await fetch(API_URL + endpoint, {
-          method: "POST", cache: "no-store",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok || data.success !== true || typeof data.token !== "string") {
-          throw new Error(data.error || `Autentikasi gagal (HTTP ${response.status})`);
-        }
-        localStorage.setItem(SESSION_KEY, data.token);
-        window.location.reload();
-      } catch (error) {
-        message.textContent = error.message || "Tidak dapat menghubungi layanan login.";
-      } finally {
-        submit.disabled = false;
-        submit.textContent = setupMode ? "BUAT AKUN" : "MASUK";
-      }
-    });
-  }
-
-  function showAuthOverlay() {
-    buildAuthUI();
-    authOverlay.hidden = false;
-    document.body.style.overflow = "hidden";
-  }
-
-  function hideAuthOverlay() {
-    if (authOverlay) authOverlay.hidden = true;
-    document.body.style.overflow = "";
-  }
-
-  async function bootstrapAuth() {
-    buildAuthUI();
-    const token = readSessionToken();
-    if (!token) { showAuthOverlay(); return; }
-    try {
-      const response = await fetch(API_URL + "/api/auth/me", {
-        method: "GET", cache: "no-store",
-        headers: { "Accept": "application/json", "Authorization": `Bearer ${token}` }
-      });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok || data.success !== true) throw new Error("Sesi tidak valid");
-      authReady = true;
-      hideAuthOverlay();
-      const logout = document.getElementById("N2LogoutButton");
-      if (logout) logout.hidden = false;
-      loadStatus();
-    } catch (_) {
-      clearSessionToken();
-      showAuthOverlay();
-    }
-  }
-
-  function addLogoutButton() {
-    const logoutHost =
-      document.querySelector(".sidebar-bottom") ||
-      document.querySelector(".topbar");
-    if (!logoutHost || document.getElementById("N2LogoutButton")) return;
-    const button = document.createElement("button");
-    button.id = "N2LogoutButton";
-    button.type = "button";
-    button.className = "N2-logout";
-    button.textContent = "KELUAR";
-    button.hidden = true;
-    button.addEventListener("click", async () => {
-      if (!window.confirm("Keluar dari akun N2 HOME?")) return;
-      const token = readSessionToken();
-      try {
-        await fetch(API_URL + "/api/auth/logout", {
-          method: "POST", cache: "no-store",
-          headers: { "Authorization": `Bearer ${token}`, "Accept": "application/json" }
-        });
-      } catch (_) {}
-      clearSessionToken();
-      window.location.reload();
-    });
-    button.classList.add("sidebar-logout");
-    logoutHost.appendChild(button);
-  }
+  const API_URL = "https://n2.ryo-tjz.workers.dev/";
 
   // ==========================================
-  // N2 HOME V4 - THEME SWITCHER
+  // NOVIA HOME V4 - THEME SWITCHER
   // ==========================================
 
   const themeButton = document.createElement("button");
@@ -184,7 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const savedTheme = (() => {
     try {
-      return localStorage.getItem("N2-home-theme");
+      return localStorage.getItem("novia-home-theme");
     } catch (error) {
       return null;
     }
@@ -221,7 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     try {
-      localStorage.setItem("N2-home-theme", theme);
+      localStorage.setItem("novia-home-theme", theme);
     } catch (error) {
       console.warn("Tema tidak dapat disimpan:", error);
     }
@@ -282,7 +111,7 @@ document.addEventListener("DOMContentLoaded", () => {
         setLocationLabel(label);
         locationElement.title = `${label} · Lokasi perangkat`;
       } catch (error) {
-        console.warn("N2 HOME: alamat lokasi tidak dapat dimuat:", error);
+        console.warn("NOVIA HOME: alamat lokasi tidak dapat dimuat:", error);
         setLocationLabel(`GPS aktif · ${latitude.toFixed(4)}, ${longitude.toFixed(4)}`, true);
       }
     }, error => {
@@ -322,6 +151,7 @@ document.addEventListener("DOMContentLoaded", () => {
     "Kipas Angin"
   ];
 
+  let controlPin = null;
   let refreshing = false;
   let lastSuccessfulCheck = null;
   let lastLatency = null;
@@ -332,7 +162,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let refreshAfterCurrentRequest = false;
   let previousApiState = null;
   let previousBrowserState = null;
-  const HISTORY_KEY = "N2-home-connection-history-v1";
+  const HISTORY_KEY = "novia-home-connection-history-v1";
   const HISTORY_LIMIT = 50;
   const historyList = document.getElementById("connectionHistoryList");
   const historyCount = document.getElementById("historyCount");
@@ -429,7 +259,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (historyStorageState) historyStorageState.textContent = "Tersimpan di perangkat ini";
     } catch (error) {
       if (historyStorageState) historyStorageState.textContent = "Gagal menyimpan riwayat";
-      console.warn("N2 HOME: riwayat tidak dapat disimpan", error);
+      console.warn("NOVIA HOME: riwayat tidak dapat disimpan", error);
     }
     renderConnectionHistory();
   }
@@ -650,8 +480,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   async function loadStatus() {
-    // Endpoint status juga dilindungi session Worker V5.
-    if (!authReady || !readSessionToken()) return;
     // Cegah request status bertumpuk.
     if (refreshing || document.visibilityState === "hidden") return;
 
@@ -675,17 +503,10 @@ document.addEventListener("DOMContentLoaded", () => {
         cache: "no-store",
         signal: controller.signal,
         headers: {
-          "Accept": "application/json",
-          "Authorization": `Bearer ${readSessionToken()}`
+          "Accept": "application/json"
         }
       });
 
-      if (response.status === 401) {
-        clearSessionToken();
-        authReady = false;
-        showAuthOverlay();
-        throw new Error("Sesi login berakhir. Silakan login kembali.");
-      }
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}`);
       }
@@ -725,9 +546,9 @@ document.addEventListener("DOMContentLoaded", () => {
       setConnection("offline");
 
       if (error.name === "AbortError") {
-        console.warn(`N2 HOME API timeout (${API_TIMEOUT} ms)`);
+        console.warn(`NOVIA HOME API timeout (${API_TIMEOUT} ms)`);
       } else {
-        console.error("N2 HOME status:", error);
+        console.error("NOVIA HOME status:", error);
       }
 
     } finally {
@@ -755,10 +576,10 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const sessionToken = readSessionToken();
-    if (!authReady || !sessionToken) {
-      showAuthOverlay();
-      return;
+    if (!controlPin) {
+      const enteredPin = window.prompt("Masukkan PIN kontrol NOVIA HOME:");
+      if (!enteredPin) return;
+      controlPin = enteredPin;
     }
 
     const label = button.querySelector(".toggle-label");
@@ -782,19 +603,16 @@ document.addEventListener("DOMContentLoaded", () => {
         signal: controller.signal,
         headers: {
           "Content-Type": "application/json",
-          "Accept": "application/json",
-          "Authorization": `Bearer ${sessionToken}`
+          "Accept": "application/json"
         },
-        body: JSON.stringify({ channel, value })
+        body: JSON.stringify({ pin: controlPin, channel, value })
       });
 
       const result = await response.json().catch(() => ({}));
 
       if (response.status === 401) {
-        clearSessionToken();
-        authReady = false;
-        showAuthOverlay();
-        throw new Error("Sesi login berakhir. Silakan login kembali.");
+        controlPin = null;
+        throw new Error("PIN kontrol salah. Masukkan PIN kembali saat mencoba lagi.");
       }
       if (!response.ok || !result.success) {
         throw new Error(result.error || `Perintah gagal (HTTP ${response.status})`);
@@ -809,8 +627,8 @@ document.addEventListener("DOMContentLoaded", () => {
         : error.message;
       if (label) label.textContent = previousLabel;
       if (note) note.textContent = `Kontrol ${channelNames[channel]} belum terkonfirmasi: ${message}`;
-      window.alert(`N2 HOME — ${channelNames[channel]}: ${message}`);
-      console.error("N2 HOME control:", error);
+      window.alert(`NOVIA HOME — ${channelNames[channel]}: ${message}`);
+      console.error("NOVIA HOME control:", error);
 
     } finally {
       window.clearTimeout(timeoutId);
@@ -850,8 +668,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   setConnection("checking");
-  addLogoutButton();
-  bootstrapAuth();
+  loadStatus();
 
   if (refreshButton) {
     refreshButton.addEventListener("click", () => {
@@ -911,14 +728,14 @@ document.addEventListener("DOMContentLoaded", () => {
   // Polling adaptif: 5 detik saat sehat, backoff sampai 30 detik saat gagal.
 
   console.log(
-    "N2 HOME V5 - Reliability + Safe Control active",
+    "NOVIA HOME V5 - Reliability + Safe Control active",
     `interval=${API_CHECK_INTERVAL}ms`,
     `timeout=${API_TIMEOUT}ms`
   );
 });
 
 
-// N2 HOME V5: navigasi tab utama
+// NOVIA HOME V5: navigasi tab utama
 document.addEventListener("DOMContentLoaded", () => {
   const tabs = Array.from(document.querySelectorAll(".main-tab[data-tab]"));
   const panels = Array.from(document.querySelectorAll(".tab-panel"));
