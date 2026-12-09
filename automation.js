@@ -1,7 +1,7 @@
-
 /* =========================================
-   N2 HOME V4 - AUTOMATION ENGINE
+   N2 HOME V5 - AUTOMATION ENGINE
    Worker API + D1 Database
+   Bearer Session Authentication
    Live Countdown Integration
 ========================================= */
 
@@ -12,8 +12,8 @@
   // CONFIGURATION
   // =====================================
 
-  const API_URL =
-    "https://n2.ryo-tjz.workers.dev/";
+  const API_URL = "https://n2.ryo-tjz.workers.dev";
+  const TOKEN_KEY = "N2-home-session-token";
 
   const DEVICE_NAMES = [
     "Lampu Depan",
@@ -36,9 +36,34 @@
   let countdownInterval = null;
   let timerSyncInterval = null;
 
-  const TIMER_STORAGE_KEY =
-    "N2_home_timer_durations";
+  const TIMER_STORAGE_KEY = "N2_home_timer_durations";
 
+  // =====================================
+  // SESSION TOKEN
+  // Token dibuat dan dikelola oleh app.js.
+  // Automation hanya membacanya untuk API.
+  // =====================================
+
+  function getSessionToken() {
+    try {
+      return localStorage.getItem(TOKEN_KEY);
+    } catch (error) {
+      console.warn("N2 HOME: session tidak dapat dibaca.", error);
+      return null;
+    }
+  }
+
+  function handleUnauthorized() {
+    try {
+      localStorage.removeItem(TOKEN_KEY);
+    } catch (error) {
+      console.warn("N2 HOME: session tidak dapat dihapus.", error);
+    }
+
+    // app.js akan menampilkan kembali layar login saat halaman dimuat ulang.
+    window.alert("Sesi login telah berakhir. Silakan login kembali.");
+    window.location.reload();
+  }
 
   // =====================================
   // STATUS
@@ -46,44 +71,36 @@
 
   function setStatus(id, message, type = "") {
     const element = $(id);
-
     if (!element) return;
 
     element.textContent = message;
-    element.className =
-      "automation-status " + type;
+    element.className = "automation-status " + type;
   }
-
-
-  // =====================================
-  // PIN
-  // =====================================
-
-  function getPin() {
-    const pin = window.prompt(
-      "Masukkan PIN kontrol N2 HOME:"
-    );
-
-    if (pin === null || pin.trim() === "") {
-      return null;
-    }
-
-    return pin.trim();
-  }
-
 
   // =====================================
   // API REQUEST
+  // Semua endpoint automation memerlukan Bearer Token.
   // =====================================
 
   async function request(path, options = {}) {
+    const token = getSessionToken();
+
+    if (!token) {
+      throw new Error("Sesi login tidak ditemukan. Silakan login kembali.");
+    }
+
     const controller = new AbortController();
     const timeoutId = window.setTimeout(() => controller.abort(), 8000);
 
     try {
+      const headers = new Headers(options.headers || {});
+      headers.set("Accept", "application/json");
+      headers.set("Authorization", `Bearer ${token}`);
+
       const response = await fetch(API_URL + path, {
         cache: "no-store",
         ...options,
+        headers,
         signal: options.signal || controller.signal
       });
 
@@ -94,20 +111,29 @@
         throw new Error("Respons Worker tidak valid");
       }
 
-      if (!response.ok || data.success !== true) {
-        throw new Error(data.error || `Permintaan gagal (HTTP ${response.status})`);
+      if (response.status === 401) {
+        handleUnauthorized();
+        throw new Error("Sesi login tidak valid. Silakan login kembali.");
       }
+
+      if (!response.ok || data.success !== true) {
+        throw new Error(
+          data.error || `Permintaan gagal (HTTP ${response.status})`
+        );
+      }
+
       return data;
+
     } catch (error) {
       if (error && error.name === "AbortError") {
         throw new Error("Layanan terlalu lama merespons (timeout 8 detik)");
       }
       throw error;
+
     } finally {
       window.clearTimeout(timeoutId);
     }
   }
-
 
   // =====================================
   // POST
@@ -116,26 +142,20 @@
   function post(path, body) {
     return request(path, {
       method: "POST",
-
       headers: {
         "Content-Type": "application/json"
       },
-
       body: JSON.stringify(body)
     });
   }
-
 
   // =====================================
   // BUTTON STATE
   // =====================================
 
   function setBusy(button, busy) {
-    if (!button) return;
-
-    button.disabled = busy;
+    if (button) button.disabled = busy;
   }
-
 
   // =====================================
   // TIMER STORAGE
@@ -143,14 +163,16 @@
 
   function getTimerStorage() {
     try {
-      return JSON.parse(
+      const value = JSON.parse(
         localStorage.getItem(TIMER_STORAGE_KEY) || "{}"
       );
+      return value && typeof value === "object" && !Array.isArray(value)
+        ? value
+        : {};
     } catch {
       return {};
     }
   }
-
 
   function saveTimerDuration(channel, deadline, duration) {
     const storage = getTimerStorage();
@@ -161,48 +183,31 @@
     };
 
     try {
-      localStorage.setItem(
-        TIMER_STORAGE_KEY,
-        JSON.stringify(storage)
-      );
+      localStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify(storage));
     } catch (error) {
       console.warn("Timer storage:", error);
     }
   }
-
 
   function removeTimerDuration(channel) {
     const storage = getTimerStorage();
-
     delete storage[channel];
 
     try {
-      localStorage.setItem(
-        TIMER_STORAGE_KEY,
-        JSON.stringify(storage)
-      );
+      localStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify(storage));
     } catch (error) {
       console.warn("Timer storage:", error);
     }
   }
-
 
   // =====================================
   // COUNTDOWN FORMAT
   // =====================================
 
   function formatCountdown(seconds) {
-    const safe = Math.max(
-      0,
-      Math.floor(seconds)
-    );
-
+    const safe = Math.max(0, Math.floor(seconds));
     const hours = Math.floor(safe / 3600);
-
-    const minutes = Math.floor(
-      (safe % 3600) / 60
-    );
-
+    const minutes = Math.floor((safe % 3600) / 60);
     const secs = safe % 60;
 
     if (hours > 0) {
@@ -219,23 +224,16 @@
     ].join(":");
   }
 
-
   // =====================================
   // LIVE COUNTDOWN ENGINE
   // =====================================
 
   function renderTimerCountdown() {
     const panel = $("timerCountdown");
-
     if (!panel) return;
 
-    const channel = Number(
-      $("timerChannel")?.value
-    );
-
-    const timer = activeTimers.find(
-      item => item.channel === channel
-    );
+    const channel = Number($("timerChannel")?.value);
+    const timer = activeTimers.find(item => item.channel === channel);
 
     if (!timer) {
       panel.hidden = true;
@@ -244,25 +242,12 @@
 
     panel.hidden = false;
 
-    const now = Math.floor(
-      (Date.now() + serverTimeOffset) / 1000
-    );
-
-    const remaining = Math.max(
-      0,
-      timer.deadline_at - now
-    );
-
-    const duration = Math.max(
-      0,
-      timer.duration_seconds
-    );
+    const now = Math.floor((Date.now() + serverTimeOffset) / 1000);
+    const remaining = Math.max(0, timer.deadline_at - now);
+    const duration = Math.max(0, timer.duration_seconds);
 
     const progress = duration > 0
-      ? Math.min(
-          100,
-          Math.max(0, remaining / duration * 100)
-        )
+      ? Math.min(100, Math.max(0, remaining / duration * 100))
       : null;
 
     const value = $("timerCountdownValue");
@@ -271,93 +256,69 @@
     const label = $("timerRemainingLabel");
     const bar = $("timerProgressBar");
 
-    if (value) {
-      value.textContent =
-        formatCountdown(remaining);
-    }
+    if (value) value.textContent = formatCountdown(remaining);
 
     if (badge) {
-      badge.textContent =
-        remaining > 0
-          ? "AKTIF"
-          : "WAKTU HABIS";
-
-      badge.className =
-        remaining > 0
-          ? "timer-countdown-badge active"
-          : "timer-countdown-badge expired";
+      badge.textContent = remaining > 0 ? "AKTIF" : "WAKTU HABIS";
+      badge.className = remaining > 0
+        ? "timer-countdown-badge active"
+        : "timer-countdown-badge expired";
     }
 
     if (device) {
-      device.textContent =
-        DEVICE_NAMES[channel] || "Perangkat";
+      device.textContent = DEVICE_NAMES[channel] || "Perangkat";
     }
 
     if (label) {
-      label.textContent =
-        remaining > 0
-          ? "Perangkat akan mati otomatis"
-          : "Menunggu konfirmasi OFF dari Worker";
+      label.textContent = remaining > 0
+        ? "Perangkat akan mati otomatis"
+        : "Menunggu konfirmasi OFF dari Worker";
     }
 
     if (bar) {
-      if (progress === null) {
-        bar.style.width = "0%";
-      } else {
-        bar.style.width = progress + "%";
-      }
+      bar.style.width = progress === null ? "0%" : progress + "%";
     }
   }
-
 
   // =====================================
   // LOAD ACTIVE TIMERS FROM WORKER
   // =====================================
 
   async function loadActiveTimers() {
+    // Jangan meminta endpoint terlindungi sebelum sesi login tersedia.
+    // Setelah login berhasil, app.js memuat ulang halaman dan fungsi ini berjalan kembali.
+    if (!getSessionToken()) return;
+
     try {
-      const data = await request(
-        "/api/timers"
-      );
+      const data = await request("/api/timers");
 
       if (!Array.isArray(data.timers)) {
-        throw new Error(
-          "Format data timer tidak valid"
-        );
+        throw new Error("Format data timer tidak valid");
       }
 
-      const serverNow = Number(
-        data.server_now
-      );
-
+      const serverNow = Number(data.server_now);
       if (!Number.isFinite(serverNow)) {
-        throw new Error(
-          "Waktu server tidak valid"
-        );
+        throw new Error("Waktu server tidak valid");
       }
 
-      serverTimeOffset =
-        serverNow * 1000 - Date.now();
+      serverTimeOffset = serverNow * 1000 - Date.now();
 
       const storage = getTimerStorage();
 
       const nextTimers = data.timers.map(timer => {
         const channel = Number(timer.channel);
         const deadline = Number(timer.deadline_at);
-
         const saved = storage[channel];
 
         const duration =
-          saved &&
-          Number(saved.deadline_at) === deadline
+          saved && Number(saved.deadline_at) === deadline
             ? Number(saved.duration_seconds)
             : 0;
 
         return {
           channel,
           deadline_at: deadline,
-          duration_seconds:
-            Number.isFinite(duration) ? duration : 0
+          duration_seconds: Number.isFinite(duration) ? duration : 0
         };
       });
 
@@ -370,28 +331,20 @@
 
       // Bersihkan data durasi yang sudah tidak aktif.
       Object.keys(storage).forEach(key => {
-        const exists = activeTimers.some(
-          timer =>
-            timer.channel === Number(key) &&
-            timer.deadline_at ===
-              Number(storage[key].deadline_at)
+        const exists = activeTimers.some(timer =>
+          timer.channel === Number(key) &&
+          timer.deadline_at === Number(storage[key].deadline_at)
         );
 
-        if (!exists) {
-          removeTimerDuration(Number(key));
-        }
+        if (!exists) removeTimerDuration(Number(key));
       });
 
       renderTimerCountdown();
 
     } catch (error) {
-      console.warn(
-        "N2 HOME timer synchronization:",
-        error
-      );
+      console.warn("N2 HOME timer synchronization:", error);
     }
   }
-
 
   // =====================================
   // TIMER
@@ -399,14 +352,8 @@
 
   async function startTimer() {
     const button = $("startTimer");
-
-    const channel = Number(
-      $("timerChannel")?.value
-    );
-
-    const minutes = Number(
-      $("timerMinutes")?.value
-    );
+    const channel = Number($("timerChannel")?.value);
+    const minutes = Number($("timerMinutes")?.value);
 
     if (
       !Number.isInteger(channel) ||
@@ -421,22 +368,15 @@
         "Pilihan timer tidak valid. Maksimal 7 hari.",
         "error"
       );
-
       return;
     }
 
-    const pin = getPin();
-
-    if (pin === null) return;
-
     setBusy(button, true);
-
     let deviceTurnedOn = false;
 
     try {
       // 1. Nyalakan perangkat.
       await post("/api/control", {
-        pin,
         channel,
         value: 1
       });
@@ -445,7 +385,6 @@
 
       // 2. Pasang timer.
       const result = await post("/api/timer", {
-        pin,
         channel,
         minutes
       });
@@ -465,13 +404,12 @@
       setStatus(
         "timerStatus",
         DEVICE_NAMES[channel] +
-        " berhasil dinyalakan. Timer OFF dalam " +
-        minutes + " menit.",
+          " berhasil dinyalakan. Timer OFF dalam " +
+          minutes + " menit.",
         "success"
       );
 
     } catch (error) {
-
       let message = error.message;
 
       // Jika pemasangan timer gagal setelah ON,
@@ -479,21 +417,17 @@
       if (deviceTurnedOn) {
         try {
           await post("/api/control", {
-            pin,
             channel,
             value: 0
           });
 
           removeTimerDuration(channel);
-
           await loadActiveTimers();
 
-          message +=
-            ". Perangkat dikembalikan ke OFF.";
+          message += ". Perangkat dikembalikan ke OFF.";
 
         } catch {
-          message +=
-            ". PERINGATAN: Perangkat mungkin masih ON.";
+          message += ". PERINGATAN: Perangkat mungkin masih ON.";
         }
       }
 
@@ -508,55 +442,40 @@
     }
   }
 
-
   // =====================================
   // CANCEL TIMER
   // =====================================
 
   async function cancelTimer() {
     const button = $("cancelTimer");
+    const channel = Number($("timerChannel")?.value);
 
-    const channel = Number(
-      $("timerChannel")?.value
-    );
-
-    if (
-      !Number.isInteger(channel) ||
-      channel < 0 ||
-      channel > 3
-    ) {
+    if (!Number.isInteger(channel) || channel < 0 || channel > 3) {
       return;
     }
-
-    const pin = getPin();
-
-    if (pin === null) return;
 
     setBusy(button, true);
 
     try {
       await post("/api/timer", {
-        pin,
         channel,
         minutes: 0
       });
 
       removeTimerDuration(channel);
-
       await loadActiveTimers();
 
       setStatus(
         "timerStatus",
         "Timer " + DEVICE_NAMES[channel] +
-        " berhasil dibatalkan. Status perangkat tidak berubah.",
+          " berhasil dibatalkan. Status perangkat tidak berubah.",
         "success"
       );
 
     } catch (error) {
       setStatus(
         "timerStatus",
-        "Gagal membatalkan timer: " +
-        error.message,
+        "Gagal membatalkan timer: " + error.message,
         "error"
       );
 
@@ -564,7 +483,6 @@
       setBusy(button, false);
     }
   }
-
 
   // =====================================
   // DAILY SCHEDULE
@@ -578,14 +496,11 @@
     let mask = 0;
 
     boxes.forEach(box => {
-      if (box.checked) {
-        mask |= Number(box.value);
-      }
+      if (box.checked) mask |= Number(box.value);
     });
 
     return mask;
   }
-
 
   // =====================================
   // SAVE SCHEDULE
@@ -593,18 +508,10 @@
 
   async function saveSchedule() {
     const button = $("saveSchedule");
-
-    const channel = Number(
-      $("scheduleChannel")?.value
-    );
-
+    const channel = Number($("scheduleChannel")?.value);
     const onTime = $("scheduleOn")?.value;
     const offTime = $("scheduleOff")?.value;
-
-    const enabled = $("scheduleEnabled")?.checked
-      ? 1
-      : 0;
-
+    const enabled = $("scheduleEnabled")?.checked ? 1 : 0;
     const weekdayMask = selectedWeekdays();
 
     if (
@@ -621,19 +528,13 @@
         "Periksa perangkat, jam ON/OFF dan hari aktif.",
         "error"
       );
-
       return;
     }
-
-    const pin = getPin();
-
-    if (pin === null) return;
 
     setBusy(button, true);
 
     try {
       await post("/api/schedule", {
-        pin,
         channel,
         name: DEVICE_NAMES[channel],
         enabled,
@@ -644,8 +545,7 @@
 
       setStatus(
         "scheduleStatus",
-        "Jadwal " + DEVICE_NAMES[channel] +
-        " berhasil disimpan.",
+        "Jadwal " + DEVICE_NAMES[channel] + " berhasil disimpan.",
         "success"
       );
 
@@ -654,8 +554,7 @@
     } catch (error) {
       setStatus(
         "scheduleStatus",
-        "Gagal menyimpan jadwal: " +
-        error.message,
+        "Gagal menyimpan jadwal: " + error.message,
         "error"
       );
 
@@ -664,102 +563,69 @@
     }
   }
 
-
   // =====================================
   // LOAD SAVED SCHEDULES
   // =====================================
 
   async function loadSchedules() {
     const container = $("scheduleList");
-
-    if (!container) return;
+    if (!container || !getSessionToken()) return;
 
     try {
-      const data = await request(
-        "/api/schedules"
-      );
+      const data = await request("/api/schedules");
 
       container.replaceChildren();
 
-      if (
-        !Array.isArray(data.schedules) ||
-        data.schedules.length === 0
-      ) {
+      if (!Array.isArray(data.schedules) || data.schedules.length === 0) {
         const empty = document.createElement("div");
-
         empty.className = "schedule-empty";
-
-        empty.textContent =
-          "Belum ada jadwal tersimpan.";
-
+        empty.textContent = "Belum ada jadwal tersimpan.";
         container.appendChild(empty);
-
         return;
       }
 
       data.schedules.forEach(schedule => {
         const card = document.createElement("div");
-
         card.className = "schedule-item";
 
         const top = document.createElement("div");
-
         top.className = "schedule-item-top";
 
         const name = document.createElement("span");
-
         name.className = "schedule-item-name";
 
         const channel = Number(schedule.channel);
-
-        name.textContent =
-          DEVICE_NAMES[channel] || schedule.name;
+        name.textContent = DEVICE_NAMES[channel] || schedule.name;
 
         const state = document.createElement("span");
+        const enabled = Number(schedule.enabled) === 1;
 
-        const enabled =
-          Number(schedule.enabled) === 1;
-
-        state.className =
-          "schedule-state" +
-          (enabled ? "" : " off");
-
-        state.textContent =
-          enabled ? "AKTIF" : "NONAKTIF";
+        state.className = "schedule-state" + (enabled ? "" : " off");
+        state.textContent = enabled ? "AKTIF" : "NONAKTIF";
 
         top.append(name, state);
 
         const time = document.createElement("div");
-
         time.className = "schedule-item-time";
-
         time.textContent =
-          schedule.on_time + " ON  →  " +
-          schedule.off_time + " OFF";
+          schedule.on_time + " ON  →  " + schedule.off_time + " OFF";
 
         const days = document.createElement("div");
-
         days.className = "schedule-item-days";
 
-        const mask = Number(
-          schedule.weekday_mask
-        );
-
+        const mask = Number(schedule.weekday_mask);
         days.textContent = DAY_NAMES.filter(
           (_, index) => mask & (1 << index)
         ).join(" · ");
 
         card.append(top, time, days);
-
         container.appendChild(card);
       });
 
     } catch (error) {
-      container.textContent =
-        "Gagal memuat jadwal: " + error.message;
+      container.textContent = "Gagal memuat jadwal: " + error.message;
     }
   }
-
 
   // =====================================
   // INITIALIZE
@@ -768,20 +634,9 @@
   function initialize() {
     if (!$("automation")) return;
 
-    $("startTimer")?.addEventListener(
-      "click",
-      startTimer
-    );
-
-    $("cancelTimer")?.addEventListener(
-      "click",
-      cancelTimer
-    );
-
-    $("saveSchedule")?.addEventListener(
-      "click",
-      saveSchedule
-    );
+    $("startTimer")?.addEventListener("click", startTimer);
+    $("cancelTimer")?.addEventListener("click", cancelTimer);
+    $("saveSchedule")?.addEventListener("click", saveSchedule);
 
     $("timerChannel")?.addEventListener(
       "change",
@@ -790,17 +645,20 @@
 
     // Ambil data awal.
     loadActiveTimers();
-
     loadSchedules();
 
     // Countdown berjalan setiap detik.
-    countdownInterval = setInterval(() => {
-      if (document.visibilityState === "visible") renderTimerCountdown();
+    countdownInterval = window.setInterval(() => {
+      if (document.visibilityState === "visible") {
+        renderTimerCountdown();
+      }
     }, 1000);
 
-    // Sinkronisasi hanya saat dashboard aktif agar hemat jaringan/baterai.
-    timerSyncInterval = setInterval(() => {
-      if (document.visibilityState === "visible") loadActiveTimers();
+    // Sinkronisasi hanya saat dashboard aktif.
+    timerSyncInterval = window.setInterval(() => {
+      if (document.visibilityState === "visible") {
+        loadActiveTimers();
+      }
     }, 15000);
 
     document.addEventListener("visibilitychange", () => {
@@ -811,21 +669,16 @@
     });
   }
 
-
   // =====================================
   // DOM READY
   // =====================================
 
   if (document.readyState === "loading") {
-    document.addEventListener(
-      "DOMContentLoaded",
-      initialize,
-      { once: true }
-    );
-
+    document.addEventListener("DOMContentLoaded", initialize, {
+      once: true
+    });
   } else {
     initialize();
   }
 
 })();
-           
