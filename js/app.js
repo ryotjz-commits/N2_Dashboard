@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const API_URL = "https://n2.ryo-tjz.workers.dev";
+  const API_URL = "https://n2.ryo-tjz.workers.dev".replace(/\/+$/, "");
   const SESSION_KEY = "novia-home-session-token";
   let authReady = false;
   let authOverlay = null;
@@ -92,7 +92,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const payload = setupMode
           ? { username, password, setup_secret: setupSecret }
           : { username, password };
-        const response = await fetch(API_URL + endpoint, {
+        const response = await fetch(new URL(endpoint, API_URL), {
           method: "POST", cache: "no-store",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify(payload)
