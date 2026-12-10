@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const API_URL = "https://novia-home-api.ryo-tjz.workers.dev";
+  const API_URL = "https://n2.ryo-tjz.workers.dev";
   const SESSION_KEY = "novia-home-session-token";
   let authReady = false;
   let authOverlay = null;
