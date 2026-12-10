@@ -1,5 +1,5 @@
 /**
- * N2 HOME - Cloudflare Worker status endpoint
+ * NOVIA HOME - Cloudflare Worker status endpoint
  *
  * Required bindings:
  *   BLYNK_AUTH_TOKEN (Secret)
@@ -19,7 +19,7 @@ function json(data, status = 200) {
       "Content-Type": "application/json; charset=utf-8",
       "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
       "Access-Control-Allow-Methods": "GET, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type, Accept, Authorization",
+      "Access-Control-Allow-Headers": "Content-Type, Accept",
       "Access-Control-Max-Age": "86400",
       "Cache-Control": "no-store, no-cache, must-revalidate",
       "Pragma": "no-cache",
@@ -58,7 +58,7 @@ export default {
         headers: {
           "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
           "Access-Control-Allow-Methods": "GET, OPTIONS",
-          "Access-Control-Allow-Headers": "Content-Type, Accept, Authorization",
+          "Access-Control-Allow-Headers": "Content-Type, Accept",
           "Access-Control-Max-Age": "86400",
           "Vary": "Origin"
         }
@@ -105,7 +105,7 @@ export default {
 
       return json({
         success: true,
-        device: "N2 Home",
+        device: "Novia Home",
         deviceOnline: connectedNormalized === "true" || connectedNormalized === "1",
         channels
       });
