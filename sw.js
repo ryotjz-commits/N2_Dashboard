@@ -1,5 +1,5 @@
-/* N2 HOME PWA — stable app shell cache */
-const CACHE_NAME = "N2-home-pwa-r6-20261209";
+/* NOVIA HOME PWA — stable app shell cache */
+const CACHE_NAME = "n2-home-pwa-multidevice-v1";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -14,9 +14,8 @@ const APP_SHELL = [
   "./css/refined.css",
   "./css/connection-mode.css",
   "./css/ui-refresh.css",
-  "./css/N2-sidebar.css",
-  "./js/sidebar.js",
   "./js/app.js",
+  "./js/n2-devices.js",
   "./js/automation.js",
   "./js/connection-mode.js"
 ];
@@ -30,7 +29,7 @@ self.addEventListener("install", event => {
         const response = await fetch(path, { cache: "reload" });
         if (response.ok) await cache.put(path, response);
       } catch (error) {
-        console.warn("N2 HOME: asset belum tersimpan:", path, error);
+        console.warn("NOVIA HOME: asset belum tersimpan:", path, error);
       }
     }));
     await self.skipWaiting();
@@ -40,7 +39,7 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(key => key.startsWith("N2-home-") && key !== CACHE_NAME)
+    await Promise.all(keys.filter(key => key.startsWith("novia-home-") && key !== CACHE_NAME)
       .map(key => caches.delete(key)));
     await self.clients.claim();
   })());
@@ -67,7 +66,7 @@ self.addEventListener("fetch", event => {
         const shell = await caches.match("./index.html");
         if (shell) return shell;
       }
-      return new Response("Aset N2 HOME tidak tersedia saat offline.", {
+      return new Response("Aset NOVIA HOME tidak tersedia saat offline.", {
         status: 503,
         headers: { "Content-Type": "text/plain; charset=utf-8" }
       });

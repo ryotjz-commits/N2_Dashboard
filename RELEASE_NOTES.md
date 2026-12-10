@@ -1,4 +1,4 @@
-# N2 HOME V4 — UI Refresh R2
+# NOVIA HOME V4 — UI Refresh R2
 
 ## Perubahan UI
 - Bottom navigation menjadi empat tab: Kontrol, Perangkat, Monitoring, dan Otomasi.

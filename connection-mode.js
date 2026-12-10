@@ -1,6 +1,6 @@
 (() => {
   const AP_URL = "http://192.168.4.1/";
-  const IP_KEY = "N2-home-router-ip-v1";
+  const IP_KEY = "novia-home-router-ip-v1";
   const apButton = document.getElementById("openApMode");
   const routerButton = document.getElementById("openRouterMode");
   const ipInput = document.getElementById("routerDeviceIp");
@@ -10,7 +10,7 @@
   try { ipInput.value = localStorage.getItem(IP_KEY) || ""; } catch (_) {}
 
   apButton.addEventListener("click", () => {
-    if (note) note.textContent = "Membuka dashboard ESP32 melalui mode AP. Pastikan HP sudah terhubung ke Wi-Fi N2 HOME.";
+    if (note) note.textContent = "Membuka dashboard ESP32 melalui mode AP. Pastikan HP sudah terhubung ke Wi-Fi NOVIA HOME.";
     window.location.assign(AP_URL);
   });
 

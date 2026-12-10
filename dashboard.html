@@ -13,10 +13,10 @@
 
   <meta
     name="description"
-    content="N2 HOME Smart Home Control untuk mengontrol dan memantau perangkat rumah berbasis ESP32 dan Blynk IoT."
+    content="NOVIA HOME Smart Home Control untuk mengontrol dan memantau perangkat rumah berbasis ESP32 dan Blynk IoT."
   >
 
-  <meta name="application-name" content="N2 HOME">
+  <meta name="application-name" content="NOVIA HOME">
 
   <!-- PWA / Mobile App -->
   <meta name="mobile-web-app-capable" content="yes">
@@ -27,7 +27,7 @@
   >
   <meta
     name="apple-mobile-web-app-title"
-    content="N2 HOME"
+    content="NOVIA HOME"
   >
 
   <!-- PWA manifest + install icons -->
@@ -35,13 +35,13 @@
   
   
 
-  <title>N2 HOME | Smart Control</title>
+  <title>NOVIA HOME | Smart Control</title>
 
   <!-- Theme: Apply before rendering -->
   <script>
     (() => {
       try {
-        const theme = localStorage.getItem("N2-home-theme") || "light";
+        const theme = localStorage.getItem("novia-home-theme") || "light";
 
         if (theme === "light" || theme === "dark") {
           document.documentElement.setAttribute("data-theme", theme);
@@ -65,7 +65,7 @@
   <style>
 
 /* =========================================================
-   N2 HOME V4/V5 — CORE STYLES
+   NOVIA HOME V4/V5 — CORE STYLES
    PART 1/3
    Theme, reset, app container, header, welcome / hero
 ========================================================= */
@@ -559,7 +559,7 @@ h1 span {
 }
 
 /* =========================================================
-   N2 HOME V4/V5 — CORE STYLES
+   NOVIA HOME V4/V5 — CORE STYLES
    PART 2/3
    Summary, sections, device cards and device toggle
 ========================================================= */
@@ -969,7 +969,7 @@ h1 span {
    }
 
 /* =========================================================
-   N2 HOME V4/V5 — CORE STYLES
+   NOVIA HOME V4/V5 — CORE STYLES
    PART 3/3
    System panel, footer, navigation, accessibility,
    responsive layout and reduced motion
@@ -1432,7 +1432,7 @@ input:focus-visible,
 
 
 /* =========================================================
-   N2 HOME UI R2 — REFERENCE-LED MOBILE NAV & CARDS
+   NOVIA HOME UI R2 — REFERENCE-LED MOBILE NAV & CARDS
    Four dedicated destinations: Control, Devices, Monitoring,
    Automation. Keep theme tokens and functional selectors intact.
 ========================================================= */
@@ -1575,7 +1575,7 @@ html:not([data-theme="light"]) .main-tabs {
 
 
 /* =========================================================
-   N2 HOME R3 — FOUR BOTTOM TABS FIT ON SMALL SCREENS
+   NOVIA HOME R3 — FOUR BOTTOM TABS FIT ON SMALL SCREENS
    Keep all four destinations on one row; prevent intrinsic
    button width and long labels from forcing overlap/wrapping.
 ========================================================= */
@@ -1647,7 +1647,7 @@ html:not([data-theme="light"]) .main-tabs {
 
   <style>
 /* =========================================================
-   N2 HOME V4/V5 — AUTOMATION COMPONENTS
+   NOVIA HOME V4/V5 — AUTOMATION COMPONENTS
    Automation-only selectors. Shared palette comes from style.css.
 ========================================================= */
 
@@ -1794,7 +1794,7 @@ html[data-theme="light"] .automation-card input[type="time"] { color-scheme: lig
 
 
 /* =====================================
-   N2 HOME LIVE COUNTDOWN
+   NOVIA HOME LIVE COUNTDOWN
 ===================================== */
 
 .timer-countdown {
@@ -1865,7 +1865,7 @@ html[data-theme="light"] .automation-card input[type="time"] { color-scheme: lig
 
   <style>
 /* =========================================================
-   N2 HOME V4/V5 — RELIABILITY & HISTORY EXTENSIONS
+   NOVIA HOME V4/V5 — RELIABILITY & HISTORY EXTENSIONS
    Contains only monitor/history-specific selectors.
    Core/shared components are defined in style.css;
    automation components are defined in automation.css.
@@ -1980,7 +1980,7 @@ html[data-theme="light"] .automation-card input[type="time"] { color-scheme: lig
 </style>
 
   <style>
-/* N2 HOME connection mode selector - isolated styles */
+/* NOVIA HOME connection mode selector - isolated styles */
 .connection-mode { margin: 8px 0 18px; padding: 16px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); }
 .connection-mode-heading .eyebrow { margin: 0 0 5px; }
 .connection-mode-heading h2 { margin: 0 0 7px; font-size: clamp(17px, 4.5vw, 21px); }
@@ -2006,7 +2006,7 @@ html[data-theme="light"] .automation-card input[type="time"] { color-scheme: lig
   <style>
 
 /* =========================================================
-   N2 HOME — SOFT HOME UI REFRESH
+   NOVIA HOME — SOFT HOME UI REFRESH
    Visual layer only: keeps existing IDs, API and interactions.
 ========================================================= */
 :root {
@@ -2126,7 +2126,7 @@ footer {padding-bottom:100px}
 }
 
 /* =========================================================
-   N2 HOME — DARK MODE FIX R2
+   NOVIA HOME — DARK MODE FIX R2
    Semua token dan komponen diberi palet gelap tersendiri.
    Tidak mengubah ID, event handler, API, maupun alur kontrol.
 ========================================================= */
@@ -2266,7 +2266,7 @@ html[data-theme="dark"] .connection-open-router { background: #287c61 !important
 html[data-theme="dark"] footer { color: var(--muted) !important; }
 
 
-/* N2 HOME R4 — four-item mobile navigation and theme polish */
+/* NOVIA HOME R4 — four-item mobile navigation and theme polish */
 .main-tabs {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 4px;
@@ -2298,7 +2298,7 @@ html[data-theme="dark"] .theme-toggle {
 }
 
 /* =========================================================
-   N2 HOME R5 — WARM, ROOM-CENTRIC REFINEMENT
+   NOVIA HOME R5 — WARM, ROOM-CENTRIC REFINEMENT
    Visual-only layer: preserve control IDs, API and handlers.
 ========================================================= */
 .welcome {
@@ -2568,7 +2568,7 @@ html[data-theme="dark"] .device-card.is-on .state-badge {
 }
 
 /* =========================================================
-   N2 HOME — HERO IMAGE PATH / CASCADE FIX R6
+   NOVIA HOME — HERO IMAGE PATH / CASCADE FIX R6
    Keep the hero artwork visible in light and dark themes.
    The URL is relative to this CSS file: /css -> /assets.
 ========================================================= */
@@ -2596,7 +2596,7 @@ html[data-theme="dark"] .welcome {
 }
 
 
-/* N2 HOME R8 — theme-aware hero artwork + GPS label inside hero */
+/* NOVIA HOME R8 — theme-aware hero artwork + GPS label inside hero */
 .welcome {
   background: linear-gradient(90deg, rgba(10,24,31,.68) 0%, rgba(10,24,31,.24) 62%, rgba(10,24,31,.06) 100%),
     url("data:image/svg+xml,%3Csvg%20xmlns%3D%5C%22http://www.w3.org/2000/svg%5C%22%20width%3D%5C%221600%5C%22%20height%3D%5C%22900%5C%22%20viewBox%3D%5C%220%200%201600%20900%5C%22%20fill%3D%5C%22none%5C%22%3E%20%20%20%3Ctitle%3EModern%20smart%20home%20at%20dusk%3C/title%3E%20%20%20%3Cdesc%3EModern%20minimalist%20home%20with%20warm%20illuminated%20windows,%20landscaped%20garden%20and%20a%20calm%20blue%20evening%20sky.%3C/desc%3E%20%20%20%3Cdefs%3E%20%20%20%20%20%3ClinearGradient%20id%3D%5C%22sky%5C%22%20x1%3D%5C%22800%5C%22%20y1%3D%5C%220%5C%22%20x2%3D%5C%22800%5C%22%20y2%3D%5C%22900%5C%22%20gradientUnits%3D%5C%22userSpaceOnUse%5C%22%3E%3Cstop%20stop-color%3D%5C%22#142C3D%5C%22/%3E%3Cstop%20offset%3D%5C%22.52%5C%22%20stop-color%3D%5C%22#345568%5C%22/%3E%3Cstop%20offset%3D%5C%221%5C%22%20stop-color%3D%5C%22#B18B68%5C%22/%3E%3C/linearGradient%3E%20%20%20%20%20%3ClinearGradient%20id%3D%5C%22glass%5C%22%20x1%3D%5C%220%5C%22%20y1%3D%5C%220%5C%22%20x2%3D%5C%221%5C%22%20y2%3D%5C%221%5C%22%3E%3Cstop%20stop-color%3D%5C%22#9CC3C9%5C%22%20stop-opacity%3D%5C%22.82%5C%22/%3E%3Cstop%20offset%3D%5C%221%5C%22%20stop-color%3D%5C%22#243E4C%5C%22%20stop-opacity%3D%5C%22.95%5C%22/%3E%3C/linearGradient%3E%20%20%20%20%20%3ClinearGradient%20id%3D%5C%22wall%5C%22%20x1%3D%5C%22580%5C%22%20y1%3D%5C%22280%5C%22%20x2%3D%5C%221080%5C%22%20y2%3D%5C%22720%5C%22%20gradientUnits%3D%5C%22userSpaceOnUse%5C%22%3E%3Cstop%20stop-color%3D%5C%22#F0E8D9%5C%22/%3E%3Cstop%20offset%3D%5C%221%5C%22%20stop-color%3D%5C%22#B9B1A3%5C%22/%3E%3C/linearGradient%3E%20%20%20%20%20%3ClinearGradient%20id%3D%5C%22wood%5C%22%20x1%3D%5C%220%5C%22%20y1%3D%5C%220%5C%22%20x2%3D%5C%221%5C%22%20y2%3D%5C%221%5C%22%3E%3Cstop%20stop-color%3D%5C%22#9C7555%5C%22/%3E%3Cstop%20offset%3D%5C%221%5C%22%20stop-color%3D%5C%22#4D4036%5C%22/%3E%3C/linearGradient%3E%20%20%20%20%20%3ClinearGradient%20id%3D%5C%22lawn%5C%22%20x1%3D%5C%22800%5C%22%20y1%3D%5C%22600%5C%22%20x2%3D%5C%22800%5C%22%20y2%3D%5C%22900%5C%22%20gradientUnits%3D%5C%22userSpaceOnUse%5C%22%3E%3Cstop%20stop-color%3D%5C%22#405B50%5C%22/%3E%3Cstop%20offset%3D%5C%221%5C%22%20stop-color%3D%5C%22#172F2B%5C%22/%3E%3C/linearGradient%3E%20%20%20%20%20%3CradialGradient%20id%3D%5C%22glow%5C%22%3E%3Cstop%20stop-color%3D%5C%22#F5D7A0%5C%22%20stop-opacity%3D%5C%22.52%5C%22/%3E%3Cstop%20offset%3D%5C%221%5C%22%20stop-color%3D%5C%22#F5D7A0%5C%22%20stop-opacity%3D%5C%220%5C%22/%3E%3C/radialGradient%3E%20%20%20%20%20%3Cfilter%20id%3D%5C%22shadow%5C%22%20x%3D%5C%22350%5C%22%20y%3D%5C%22210%5C%22%20width%3D%5C%22900%5C%22%20height%3D%5C%22650%5C%22%20color-interpolation-filters%3D%5C%22sRGB%5C%22%20filterUnits%3D%5C%22userSpaceOnUse%5C%22%3E%3CfeGaussianBlur%20stdDeviation%3D%5C%2224%5C%22/%3E%3C/filter%3E%20%20%20%3C/defs%3E%20%20%20%3Cpath%20fill%3D%5C%22url(#sky)%5C%22%20d%3D%5C%22M0%200h1600v900H0z%5C%22/%3E%20%20%20%3Ccircle%20cx%3D%5C%221260%5C%22%20cy%3D%5C%22170%5C%22%20r%3D%5C%22190%5C%22%20fill%3D%5C%22url(#glow)%5C%22/%3E%20%20%20%3Ccircle%20cx%3D%5C%221260%5C%22%20cy%3D%5C%22170%5C%22%20r%3D%5C%2254%5C%22%20fill%3D%5C%22#F4DDB6%5C%22%20fill-opacity%3D%5C%22.7%5C%22/%3E%20%20%20%3Cpath%20d%3D%5C%22M0%20515%20180%20420l150%2074%20190-150%20190%20145%20160-105%20190%20130%20170-150%20170%20120%20200-95v310H0z%5C%22%20fill%3D%5C%22#243D43%5C%22%20fill-opacity%3D%5C%22.55%5C%22/%3E%20%20%20%3Cpath%20d%3D%5C%22M0%20600%20230%20500l190%2090%20190-120%20210%20120%20180-90%20210%20105%20210-125%20180%2090v330H0z%5C%22%20fill%3D%5C%22#1D3538%5C%22%20fill-opacity%3D%5C%22.72%5C%22/%3E%20%20%20%3Cellipse%20cx%3D%5C%22830%5C%22%20cy%3D%5C%22758%5C%22%20rx%3D%5C%22530%5C%22%20ry%3D%5C%2275%5C%22%20fill%3D%5C%22#0B1B1D%5C%22%20fill-opacity%3D%5C%22.55%5C%22%20filter%3D%5C%22url(#shadow)%5C%22/%3E%20%20%20%3Cpath%20d%3D%5C%22M0%20690c220-42%20370-18%20560%2024%20220%2048%20430%2035%20620-5%20170-36%20290-31%20420-2v193H0z%5C%22%20fill%3D%5C%22url(#lawn)%5C%22/%3E%20%20%20%3C%21--%20house%20body%20--%3E%20%20%20%3Cpath%20d%3D%5C%22M440%20420%20785%20230l395%20190v300H440z%5C%22%20fill%3D%5C%22url(#wall)%5C%22/%3E%20%20%20%3Cpath%20d%3D%5C%22M390%20430%20785%20205l435%20225-26%2040-409-211-370%20211z%5C%22%20fill%3D%5C%22#273D46%5C%22/%3E%20%20%20%3Cpath%20d%3D%5C%22m785%20205%20435%20225-26%2040-409-211z%5C%22%20fill%3D%5C%22#172D38%5C%22/%3E%20%20%20%3Cpath%20d%3D%5C%22M785%20265%201135%20445v275H785z%5C%22%20fill%3D%5C%22#D4CBBB%5C%22/%3E%20%20%20%3Cpath%20d%3D%5C%22M785%20265%201135%20445l-26%2017-324-167z%5C%22%20fill%3D%5C%22#F4EDE1%5C%22%20fill-opacity%3D%5C%22.5%5C%22/%3E%20%20%20%3C%21--%20left%20glazing%20--%3E%20%20%20%3Cpath%20d%3D%5C%22M500%20465h230v255H500z%5C%22%20fill%3D%5C%22#253C46%5C%22/%3E%20%20%20%3Cpath%20d%3D%5C%22M514%20479h202v227H514z%5C%22%20fill%3D%5C%22url(#glass)%5C%22/%3E%20%20%20%3Cpath%20d%3D%5C%22M614%20479v227M514%20590h202%5C%22%20stroke%3D%5C%22#D7D6C9%5C%22%20stroke-opacity%3D%5C%22.75%5C%22%20stroke-width%3D%5C%227%5C%22/%3E%20%20%20%3Cpath%20d%3D%5C%22M524%20493h82v87h-82z%5C%22%20fill%3D%5C%22#F4C987%5C%22%20fill-opacity%3D%5C%22.58%5C%22/%3E%20%20%20%3Cpath%20d%3D%5C%22M624%20493h82v87h-82z%5C%22%20fill%3D%5C%22#F4C987%5C%22%20fill-opacity%3D%5C%22.32%5C%22/%3E%20%20%20%3Cpath%20d%3D%5C%22M524%20602h82v92h-82z%5C%22%20fill%3D%5C%22#F4C987%5C%22%20fill-opacity%3D%5C%22.28%5C%22/%3E%20%20%20%3C%21--%20right%20wing%20--%3E%20%20%20%3Cpath%20d%3D%5C%22M820%20475h260v245H820z%5C%22%20fill%3D%5C%22#263E48%5C%22/%3E%20%20%20%3Cpath%20d%3D%5C%22M837%20492h226v211H837z%5C%22%20fill%3D%5C%22url(#glass)%5C%22/%3E%20%20%20%3Cpath%20d%3D%5C%22M950%20492v211M837%20596h226%5C%22%20stroke%3D%5C%22#D9D4C7%5C%22%20stroke-opacity%3D%5C%22.7%5C%22%20stroke-width%3D%5C%227%5C%22/%3E%20%20%20%3Cpath%20d%3D%5C%22M849%20505h88v78h-88zM963%20505h88v78h-88z%5C%22%20fill%3D%5C%22#F4C987%5C%22%20fill-opacity%3D%5C%22.42%5C%22/%3E%20%20%20%3Cpath%20d%3D%5C%22M849%20609h88v82h-88z%5C%22%20fill%3D%5C%22#F4C987%5C%22%20fill-opacity%3D%5C%22.24%5C%22/%3E%20%20%20%3C%21--%20entrance%20--%3E%20%20%20%3Cpath%20d%3D%5C%22M738%20540h90v180h-90z%5C%22%20fill%3D%5C%22url(#wood)%5C%22/%3E%20%20%20%3Cpath%20d%3D%5C%22M751%20553h64v154h-64z%5C%22%20fill%3D%5C%22#604B3C%5C%22/%3E%20%20%20%3Ccircle%20cx%3D%5C%22801%5C%22%20cy%3D%5C%22635%5C%22%20r%3D%5C%225%5C%22%20fill%3D%5C%22#E7C58C%5C%22/%3E%20%20%20%3Cpath%20d%3D%5C%22M720%20532h126v12H720z%5C%22%20fill%3D%5C%22#F5ECDD%5C%22/%3E%20%20%20%3C%21--%20roof%20details%20--%3E%20%20%20%3Cpath%20d%3D%5C%22M420%20430h730v14H420z%5C%22%20fill%3D%5C%22#172E39%5C%22%20fill-opacity%3D%5C%22.9%5C%22/%3E%20%20%20%3Cpath%20d%3D%5C%22M785%20230v490%5C%22%20stroke%3D%5C%22#9F998E%5C%22%20stroke-opacity%3D%5C%22.3%5C%22%20stroke-width%3D%5C%223%5C%22/%3E%20%20%20%3C%21--%20terrace%20and%20steps%20--%3E%20%20%20%3Cpath%20d%3D%5C%22M445%20720h705l68%2038H390z%5C%22%20fill%3D%5C%22#C4B9A7%5C%22/%3E%20%20%20%3Cpath%20d%3D%5C%22M390%20758h828l48%2028H350z%5C%22%20fill%3D%5C%22#938C7E%5C%22/%3E%20%20%20%3Cpath%20d%3D%5C%22M350%20786h916l45%2024H310z%5C%22%20fill%3D%5C%22#6E746D%5C%22/%3E%20%20%20%3C%21--%20garden%20beds%20--%3E%20%20%20%3Cpath%20d%3D%5C%22M120%20820c120-70%20220-55%20330%200l-30%2080H90zM1160%20815c110-65%20230-50%20350%2010l30%2075h-410z%5C%22%20fill%3D%5C%22#243D34%5C%22/%3E%20%20%20%3Cg%20fill%3D%5C%22#789078%5C%22%3E%3Ccircle%20cx%3D%5C%22170%5C%22%20cy%3D%5C%22770%5C%22%20r%3D%5C%2235%5C%22/%3E%3Ccircle%20cx%3D%5C%22220%5C%22%20cy%3D%5C%22790%5C%22%20r%3D%5C%2242%5C%22/%3E%3Ccircle%20cx%3D%5C%22275%5C%22%20cy%3D%5C%22770%5C%22%20r%3D%5C%2230%5C%22/%3E%3Ccircle%20cx%3D%5C%221290%5C%22%20cy%3D%5C%22770%5C%22%20r%3D%5C%2238%5C%22/%3E%3Ccircle%20cx%3D%5C%221350%5C%22%20cy%3D%5C%22790%5C%22%20r%3D%5C%2248%5C%22/%3E%3Ccircle%20cx%3D%5C%221420%5C%22%20cy%3D%5C%22765%5C%22%20r%3D%5C%2234%5C%22/%3E%3C/g%3E%20%20%20%3Cg%20fill%3D%5C%22#A9B58E%5C%22%3E%3Ccircle%20cx%3D%5C%22185%5C%22%20cy%3D%5C%22760%5C%22%20r%3D%5C%2213%5C%22/%3E%3Ccircle%20cx%3D%5C%22250%5C%22%20cy%3D%5C%22778%5C%22%20r%3D%5C%2212%5C%22/%3E%3Ccircle%20cx%3D%5C%221320%5C%22%20cy%3D%5C%22758%5C%22%20r%3D%5C%2214%5C%22/%3E%3Ccircle%20cx%3D%5C%221390%5C%22%20cy%3D%5C%22780%5C%22%20r%3D%5C%2212%5C%22/%3E%3C/g%3E%20%20%20%3Cpath%20d%3D%5C%22M0%20865c260-35%20430-8%20620%2010%20250%2024%20530-28%20980-5v30H0z%5C%22%20fill%3D%5C%22#102522%5C%22%20fill-opacity%3D%5C%22.65%5C%22/%3E%20%20%20%3Cg%20fill%3D%5C%22#E9C58B%5C%22%20fill-opacity%3D%5C%22.8%5C%22%3E%3Ccircle%20cx%3D%5C%22375%5C%22%20cy%3D%5C%22760%5C%22%20r%3D%5C%225%5C%22/%3E%3Ccircle%20cx%3D%5C%221220%5C%22%20cy%3D%5C%22770%5C%22%20r%3D%5C%225%5C%22/%3E%3Ccircle%20cx%3D%5C%22300%5C%22%20cy%3D%5C%22835%5C%22%20r%3D%5C%224%5C%22/%3E%3Ccircle%20cx%3D%5C%221450%5C%22%20cy%3D%5C%22830%5C%22%20r%3D%5C%224%5C%22/%3E%3C/g%3E%20%20%20%3Cpath%20d%3D%5C%22M0%200h1600v900H0z%5C%22%20fill%3D%5C%22#071A27%5C%22%20fill-opacity%3D%5C%22.12%5C%22/%3E%20%3C/svg%3E%20") center 53% / cover no-repeat !important;
@@ -2654,12 +2654,12 @@ html[data-theme="light"] .hero-location .location-pin { color:#218f70; }
       <a
         class="brand"
         href="./"
-        aria-label="N2 HOME Dashboard"
+        aria-label="NOVIA HOME Dashboard"
       >
         <span class="brand-mark" aria-hidden="true">N</span>
 
         <span>
-          <strong>N2 HOME</strong>
+          <strong>NOVIA HOME</strong>
           <small>SMART CONTROL</small>
         </span>
       </a>
@@ -2696,7 +2696,7 @@ html[data-theme="light"] .hero-location .location-pin { color:#218f70; }
         </small>
 
         <div>
-          <p class="eyebrow">N2 HOME • SMART LIVING</p>
+          <p class="eyebrow">NOVIA HOME • SMART LIVING</p>
 
           <h1>
             Rumahku
@@ -2833,7 +2833,7 @@ html[data-theme="light"] .hero-location .location-pin { color:#218f70; }
 
             <strong>MODE AP</strong>
 
-            <span>HP terhubung ke Wi-Fi N2 HOME</span>
+            <span>HP terhubung ke Wi-Fi NOVIA HOME</span>
 
             <small>Alamat lokal: 192.168.4.1</small>
 
@@ -3075,7 +3075,7 @@ html[data-theme="light"] .hero-location .location-pin { color:#218f70; }
             <strong>Cara membaca status</strong>
             <ul>
               <li><b>Browser:</b> koneksi jaringan pada HP atau browser.</li>
-              <li><b>Cloud API:</b> jalur komunikasi dashboard ke layanan N2 HOME.</li>
+              <li><b>Cloud API:</b> jalur komunikasi dashboard ke layanan NOVIA HOME.</li>
               <li><b>ESP32:</b> status perangkat menurut Blynk Cloud, bukan pemeriksaan relay secara fisik.</li>
               <li><b>Waktu respons:</b> durasi permintaan status API, bukan waktu respons relay.</li>
             </ul>
@@ -3180,7 +3180,7 @@ html[data-theme="light"] .hero-location .location-pin { color:#218f70; }
         <section class="section-block system-panel" aria-labelledby="wifiConfigTitle">
           <p class="eyebrow">KONEKSI AP + STA</p>
           <h2 id="wifiConfigTitle">Konfigurasi WiFi</h2>
-          <p class="welcome-copy">Pindai jaringan router dan simpan koneksi tanpa menonaktifkan Access Point N2 HOME.</p>
+          <p class="welcome-copy">Pindai jaringan router dan simpan koneksi tanpa menonaktifkan Access Point NOVIA HOME.</p>
           <div class="system-actions">
             <button type="button" class="primary-button" id="wifiScanButton">Pindai WiFi</button>
             <span id="wifiScanStatus" class="system-feedback" role="status" aria-live="polite">Siap memindai jaringan.</span>
@@ -3636,7 +3636,7 @@ html[data-theme="light"] .hero-location .location-pin { color:#218f70; }
       <span class="automation-icon">▤</span>
       <div>
         <h3>Jadwal tersimpan</h3>
-        <p>Daftar aturan yang sudah tersimpan pada layanan N2 HOME.</p>
+        <p>Daftar aturan yang sudah tersimpan pada layanan NOVIA HOME.</p>
         
       </div>
     </div>
@@ -3660,7 +3660,7 @@ html[data-theme="light"] .hero-location .location-pin { color:#218f70; }
   ========================================== -->
 
   <footer>
-    <span>N2 HOME</span>
+    <span>NOVIA HOME</span>
     <span>ESP32 · BLYNK IoT</span>
   </footer>
 
@@ -3676,7 +3676,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const API_URL = "";
 
   // ==========================================
-  // N2 HOME V4 - THEME SWITCHER
+  // NOVIA HOME V4 - THEME SWITCHER
   // ==========================================
 
   const themeButton = document.createElement("button");
@@ -3687,7 +3687,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const savedTheme = (() => {
     try {
-      return localStorage.getItem("N2-home-theme");
+      return localStorage.getItem("novia-home-theme");
     } catch (error) {
       return null;
     }
@@ -3724,7 +3724,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     try {
-      localStorage.setItem("N2-home-theme", theme);
+      localStorage.setItem("novia-home-theme", theme);
     } catch (error) {
       console.warn("Tema tidak dapat disimpan:", error);
     }
@@ -3785,7 +3785,7 @@ document.addEventListener("DOMContentLoaded", () => {
         setLocationLabel(label);
         locationElement.title = `${label} · Lokasi perangkat`;
       } catch (error) {
-        console.warn("N2 HOME: alamat lokasi tidak dapat dimuat:", error);
+        console.warn("NOVIA HOME: alamat lokasi tidak dapat dimuat:", error);
         setLocationLabel(`GPS aktif · ${latitude.toFixed(4)}, ${longitude.toFixed(4)}`, true);
       }
     }, error => {
@@ -3836,7 +3836,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let refreshAfterCurrentRequest = false;
   let previousApiState = null;
   let previousBrowserState = null;
-  const HISTORY_KEY = "N2-home-connection-history-v1";
+  const HISTORY_KEY = "novia-home-connection-history-v1";
   const HISTORY_LIMIT = 50;
   const historyList = document.getElementById("connectionHistoryList");
   const historyCount = document.getElementById("historyCount");
@@ -3933,7 +3933,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (historyStorageState) historyStorageState.textContent = "Tersimpan di perangkat ini";
     } catch (error) {
       if (historyStorageState) historyStorageState.textContent = "Gagal menyimpan riwayat";
-      console.warn("N2 HOME: riwayat tidak dapat disimpan", error);
+      console.warn("NOVIA HOME: riwayat tidak dapat disimpan", error);
     }
     renderConnectionHistory();
   }
@@ -4213,9 +4213,9 @@ document.addEventListener("DOMContentLoaded", () => {
       setConnection("offline");
 
       if (error.name === "AbortError") {
-        console.warn(`N2 HOME API timeout (${API_TIMEOUT} ms)`);
+        console.warn(`NOVIA HOME API timeout (${API_TIMEOUT} ms)`);
       } else {
-        console.error("N2 HOME status:", error);
+        console.error("NOVIA HOME status:", error);
       }
 
     } finally {
@@ -4289,8 +4289,8 @@ document.addEventListener("DOMContentLoaded", () => {
         : error.message;
       if (label) label.textContent = previousLabel;
       if (note) note.textContent = `Kontrol ${channelNames[channel]} belum terkonfirmasi: ${message}`;
-      window.alert(`N2 HOME — ${channelNames[channel]}: ${message}`);
-      console.error("N2 HOME control:", error);
+      window.alert(`NOVIA HOME — ${channelNames[channel]}: ${message}`);
+      console.error("NOVIA HOME control:", error);
 
     } finally {
       window.clearTimeout(timeoutId);
@@ -4390,14 +4390,14 @@ document.addEventListener("DOMContentLoaded", () => {
   // Polling adaptif: 5 detik saat sehat, backoff sampai 30 detik saat gagal.
 
   console.log(
-    "N2 HOME V5 - Reliability + Safe Control active",
+    "NOVIA HOME V5 - Reliability + Safe Control active",
     `interval=${API_CHECK_INTERVAL}ms`,
     `timeout=${API_TIMEOUT}ms`
   );
 });
 
 
-// N2 HOME V5: navigasi tab utama
+// NOVIA HOME V5: navigasi tab utama
 document.addEventListener("DOMContentLoaded", () => {
   const tabs = Array.from(document.querySelectorAll(".main-tab[data-tab]"));
   const panels = Array.from(document.querySelectorAll(".tab-panel"));
@@ -4439,7 +4439,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 </script>
   <script>
-/* N2 HOME R9 — ESP32 native automation adapter
+/* NOVIA HOME R9 — ESP32 native automation adapter
    Firmware API: /api/state, /api/timer, /api/schedule (form-urlencoded). */
 (() => {
   "use strict";
@@ -4464,7 +4464,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const badge=$('timerCountdownBadge'); if(badge) badge.textContent=remaining>0?'AKTIF':'NONAKTIF';
       const bar=$('timerProgressBar'); if(bar) bar.style.width=remaining>0?'100%':'0%';
       const list=$('scheduleList'); if(list){list.replaceChildren(); for(let i=0;i<4;i++){ if(s.scheduleEnabled?.[i]===undefined) continue; const item=document.createElement('div'); item.className='schedule-empty'; item.textContent=`${names[i]} · ${s.scheduleEnabled[i]?'Aktif':'Nonaktif'} · ON ${s.scheduleOn?.[i]||'--:--'} · OFF ${s.scheduleOff?.[i]||'--:--'}`; list.appendChild(item); } if(!list.children.length) list.textContent='Jadwal akan tampil setelah status ESP32 tersedia.'; }
-    } catch(e) { console.warn('N2 automation sync:',e); }
+    } catch(e) { console.warn('NOVIA automation sync:',e); }
   }
   async function setTimer(){
     const button=$('setTimer'); const ch=Number($('timerChannel')?.value); const minutes=Number($('timerMinutes')?.value);
@@ -4505,7 +4505,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <script>
 (() => {
   const AP_URL = "http://192.168.4.1/";
-  const IP_KEY = "N2-home-router-ip-v1";
+  const IP_KEY = "novia-home-router-ip-v1";
   const apButton = document.getElementById("openApMode");
   const routerButton = document.getElementById("openRouterMode");
   const ipInput = document.getElementById("routerDeviceIp");
@@ -4515,7 +4515,7 @@ document.addEventListener("DOMContentLoaded", () => {
   try { ipInput.value = localStorage.getItem(IP_KEY) || ""; } catch (_) {}
 
   apButton.addEventListener("click", () => {
-    if (note) note.textContent = "Membuka dashboard ESP32 melalui mode AP. Pastikan HP sudah terhubung ke Wi-Fi N2 HOME.";
+    if (note) note.textContent = "Membuka dashboard ESP32 melalui mode AP. Pastikan HP sudah terhubung ke Wi-Fi NOVIA HOME.";
     window.location.assign(AP_URL);
   });
 
@@ -4537,7 +4537,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 
 <script>
-// N2 HOME R10 — WiFi scanner and dashboard updater
+// NOVIA HOME R10 — WiFi scanner and dashboard updater
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -4572,7 +4572,7 @@ document.addEventListener("DOMContentLoaded", () => {
     try{
       const r=await fetch('/savewifi',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:new URLSearchParams({ssid,pass})});
       if(!r.ok) throw new Error((await r.text()).slice(0,140)||`HTTP ${r.status}`);
-      say('wifiSaveStatus','WiFi tersimpan. ESP32 akan mencoba tersambung; AP N2 HOME tetap aktif.');
+      say('wifiSaveStatus','WiFi tersimpan. ESP32 akan mencoba tersambung; AP NOVIA HOME tetap aktif.');
       if($('wifiPasswordInput'))$('wifiPasswordInput').value='';
     }catch(e){say('wifiSaveStatus','Gagal menyimpan: '+e.message);}
     finally{if(b)b.disabled=false;}

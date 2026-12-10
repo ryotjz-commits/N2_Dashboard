@@ -1,4 +1,4 @@
-N2 HOME V5 - Paket Frontend Autentikasi
+NOVIA HOME V5 - Paket Frontend Autentikasi
 
 Isi paket:
 - index.html: dashboard asli dengan versi cache asset diperbarui.
@@ -8,7 +8,7 @@ Isi paket:
 Pemasangan:
 1. Cadangkan index.html, js/app.js, dan js/automation.js yang lama.
 2. Ganti ketiga file sesuai struktur folder di ZIP.
-3. Pastikan Worker produksi N2-home-api telah berisi endpoint /api/auth/setup, /api/auth/login, /api/auth/me, /api/auth/logout dan mewajibkan Bearer Token untuk status/control/timer/schedule.
+3. Pastikan Worker produksi novia-home-api telah berisi endpoint /api/auth/setup, /api/auth/login, /api/auth/me, /api/auth/logout dan mewajibkan Bearer Token untuk status/control/timer/schedule.
 4. Jangan deploy Worker sebelum seluruh frontend siap.
 5. Setelah frontend dan Worker sama-sama siap, deploy lalu buka dashboard dan buat akun pertama melalui opsi Pembuatan akun pertama. Setup secret dimasukkan langsung di form dan tidak disimpan di localStorage atau kode frontend.
 

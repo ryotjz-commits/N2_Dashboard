@@ -16,7 +16,7 @@
     content="N2 HOME Smart Home Control untuk mengontrol dan memantau perangkat rumah berbasis ESP32 dan Blynk IoT."
   >
 
-  <meta name="application-name" content="VIA HOME">
+  <meta name="application-name" content="N2 HOME">
 
   <!-- PWA / Mobile App -->
   <meta name="mobile-web-app-capable" content="yes">
@@ -41,7 +41,7 @@
   <script>
     (() => {
       try {
-        const theme = localStorage.getItem("N2-home-theme") || "light";
+        const theme = localStorage.getItem("novia-home-theme") || "light";
 
         if (theme === "light" || theme === "dark") {
           document.documentElement.setAttribute("data-theme", theme);
@@ -64,38 +64,38 @@
   <!-- Stylesheets -->
   <link
     rel="stylesheet"
-    href="./css/style.css?v=20261206-auth-v5"
+    href="./css/style.css?v=n2-multidevice-v1"
   >
 
   <link
     rel="stylesheet"
-    href="./css/automation.css?v=20261206-auth-v5"
+    href="./css/automation.css?v=n2-multidevice-v1"
   >
 
   <link
     rel="stylesheet"
-    href="./css/refined.css?v=20261206-auth-v5"
+    href="./css/refined.css?v=n2-multidevice-v1"
   >
 
   <link
     rel="stylesheet"
-    href="./css/connection-mode.css?v=20261206-auth-v5"
+    href="./css/connection-mode.css?v=n2-multidevice-v1"
   >
 
   <!-- Soft Home UI: visual layer, keeps existing controls and IDs -->
   <link
     rel="stylesheet"
-    href="./css/ui-refresh.css?v=20261206-auth-v5"
+    href="./css/ui-refresh.css?v=n2-multidevice-v1"
   >
 
-  <link rel="stylesheet" href="./css/N2-sidebar.css?v=20261206-sidebar-theme-final">
+  <link rel="stylesheet" href="./css/novia-sidebar.css?v=20261206-sidebar-theme-final">
 </head>
 
 <body>
 
   <div class="app-shell">
     <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
-    <aside class="N2-sidebar" id="N2Sidebar" aria-label="Menu utama" aria-hidden="true">
+    <aside class="novia-sidebar" id="noviaSidebar" aria-label="Menu utama" aria-hidden="true">
       <div class="sidebar-heading">
         <span class="sidebar-brand-mark">N</span>
         <div><strong>N2 HOME</strong><small>SMART CONTROL</small></div>
@@ -127,7 +127,7 @@
     <header class="topbar">
 
       <button class="sidebar-trigger" id="sidebarOpen" type="button"
-        aria-label="Buka menu" aria-expanded="false" aria-controls="N2Sidebar">
+        aria-label="Buka menu" aria-expanded="false" aria-controls="noviaSidebar">
         <span aria-hidden="true">☰</span>
       </button>
 
@@ -157,6 +157,12 @@
         </span>
       </div>
 
+      <div class="n2-device-toolbar" id="n2DeviceToolbar" hidden>
+        <label class="n2-device-select-label" for="n2DeviceSelect">PERANGKAT</label>
+        <select id="n2DeviceSelect" aria-label="Pilih perangkat aktif"></select>
+        <button type="button" id="n2ManageDevices" class="n2-manage-devices">Kelola</button>
+      </div>
+
       <!-- Theme Switcher ditambahkan otomatis oleh app.js -->
 
     </header>
@@ -171,12 +177,7 @@
       <!-- WELCOME SECTION -->
 
       <section class="welcome">
-
-        <small class="hero-location" id="deviceLocation" role="status" aria-live="polite">
-          <span class="location-pin" aria-hidden="true">⌖</span> Mencari lokasi...
-        </small>
-
-        <div>
+<div>
           <p class="eyebrow">N2 HOME • SMART LIVING</p>
 
           <h1>
@@ -681,9 +682,7 @@
               <h2>Perangkat</h2>
             </div>
 
-            <span class="count-label">
-              4 PERANGKAT
-            </span>
+            <span class="count-label" id="n2ChannelCount">4 CHANNEL</span>
 
           </div>
 
@@ -1117,9 +1116,10 @@
      APPLICATION JAVASCRIPT
 ========================================== -->
 
-<script src="./js/sidebar.js?v=20261206-sidebar-theme-final-fix"></script>
-<script src="./js/app.js?v=20261206-auth-v5"></script>
-  <script src="./js/automation.js?v=20261206-auth-v5"></script>
+<script src="./js/sidebar.js?v=n2-multidevice-v1"></script>
+<script src="./js/n2-devices.js?v=1"></script>
+<script src="./js/app.js?v=n2-multidevice-v1"></script>
+  <script src="./js/automation.js?v=n2-multidevice-v1"></script>
 
 
 <!-- =========================================
@@ -1149,6 +1149,6 @@ if ("serviceWorker" in navigator) {
 
 </script>
 
-<script src="./js/connection-mode.js?v=20261206-auth-v5"></script>
+<script src="./js/connection-mode.js?v=n2-multidevice-v1"></script>
 </body>
 </html>

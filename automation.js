@@ -1,6 +1,6 @@
 
 /* =========================================
-   N2 HOME V4 - AUTOMATION ENGINE
+   NOVIA HOME V4 - AUTOMATION ENGINE
    Worker API + D1 Database
    Live Countdown Integration
 ========================================= */
@@ -13,7 +13,7 @@
   // =====================================
 
   const API_URL =
-    "https://n2.ryo-tjz.workers.dev/";
+    "https://novia-home-api.ryo-tjz.workers.dev";
 
   const DEVICE_NAMES = [
     "Lampu Depan",
@@ -37,7 +37,7 @@
   let timerSyncInterval = null;
 
   const TIMER_STORAGE_KEY =
-    "N2_home_timer_durations";
+    "novia_home_timer_durations";
 
 
   // =====================================
@@ -61,7 +61,7 @@
 
   function getPin() {
     const pin = window.prompt(
-      "Masukkan PIN kontrol N2 HOME:"
+      "Masukkan PIN kontrol NOVIA HOME:"
     );
 
     if (pin === null || pin.trim() === "") {
@@ -386,7 +386,7 @@
 
     } catch (error) {
       console.warn(
-        "N2 HOME timer synchronization:",
+        "NOVIA HOME timer synchronization:",
         error
       );
     }
