@@ -1,4 +1,4 @@
-/* N2 HOME connection mode selector - isolated styles */
+/* NOVIA HOME connection mode selector - isolated styles */
 .connection-mode { margin: 8px 0 18px; padding: 16px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); }
 .connection-mode-heading .eyebrow { margin: 0 0 5px; }
 .connection-mode-heading h2 { margin: 0 0 7px; font-size: clamp(17px, 4.5vw, 21px); }

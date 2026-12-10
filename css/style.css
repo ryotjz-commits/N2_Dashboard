@@ -1,6 +1,6 @@
 
 /* =========================================================
-   N2 HOME V4/V5 — CORE STYLES
+   NOVIA HOME V4/V5 — CORE STYLES
    PART 1/3
    Theme, reset, app container, header, welcome / hero
 ========================================================= */
@@ -494,7 +494,7 @@ h1 span {
 }
 
 /* =========================================================
-   N2 HOME V4/V5 — CORE STYLES
+   NOVIA HOME V4/V5 — CORE STYLES
    PART 2/3
    Summary, sections, device cards and device toggle
 ========================================================= */
@@ -904,7 +904,7 @@ h1 span {
    }
 
 /* =========================================================
-   N2 HOME V4/V5 — CORE STYLES
+   NOVIA HOME V4/V5 — CORE STYLES
    PART 3/3
    System panel, footer, navigation, accessibility,
    responsive layout and reduced motion
@@ -1367,7 +1367,7 @@ input:focus-visible,
 
 
 /* =========================================================
-   N2 HOME UI R2 — REFERENCE-LED MOBILE NAV & CARDS
+   NOVIA HOME UI R2 — REFERENCE-LED MOBILE NAV & CARDS
    Four dedicated destinations: Control, Devices, Monitoring,
    Automation. Keep theme tokens and functional selectors intact.
 ========================================================= */
@@ -1510,7 +1510,7 @@ html:not([data-theme="light"]) .main-tabs {
 
 
 /* =========================================================
-   N2 HOME R3 — FOUR BOTTOM TABS FIT ON SMALL SCREENS
+   NOVIA HOME R3 — FOUR BOTTOM TABS FIT ON SMALL SCREENS
    Keep all four destinations on one row; prevent intrinsic
    button width and long labels from forcing overlap/wrapping.
 ========================================================= */

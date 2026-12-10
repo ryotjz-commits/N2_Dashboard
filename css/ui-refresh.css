@@ -1,6 +1,6 @@
 
 /* =========================================================
-   N2 HOME — SOFT HOME UI REFRESH
+   NOVIA HOME — SOFT HOME UI REFRESH
    Visual layer only: keeps existing IDs, API and interactions.
 ========================================================= */
 :root {
@@ -120,7 +120,7 @@ footer {padding-bottom:100px}
 }
 
 /* =========================================================
-   N2 HOME — DARK MODE FIX R2
+   NOVIA HOME — DARK MODE FIX R2
    Semua token dan komponen diberi palet gelap tersendiri.
    Tidak mengubah ID, event handler, API, maupun alur kontrol.
 ========================================================= */
@@ -260,7 +260,7 @@ html[data-theme="dark"] .connection-open-router { background: #287c61 !important
 html[data-theme="dark"] footer { color: var(--muted) !important; }
 
 
-/* N2 HOME R4 — four-item mobile navigation and theme polish */
+/* NOVIA HOME R4 — four-item mobile navigation and theme polish */
 .main-tabs {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 4px;
@@ -292,7 +292,7 @@ html[data-theme="dark"] .theme-toggle {
 }
 
 /* =========================================================
-   N2 HOME R5 — WARM, ROOM-CENTRIC REFINEMENT
+   NOVIA HOME R5 — WARM, ROOM-CENTRIC REFINEMENT
    Visual-only layer: preserve control IDs, API and handlers.
 ========================================================= */
 .welcome {
@@ -562,7 +562,7 @@ html[data-theme="dark"] .device-card.is-on .state-badge {
 }
 
 /* =========================================================
-   N2 HOME — HERO IMAGE PATH / CASCADE FIX R6
+   NOVIA HOME — HERO IMAGE PATH / CASCADE FIX R6
    Keep the hero artwork visible in light and dark themes.
    The URL is relative to this CSS file: /css -> /assets.
 ========================================================= */
@@ -590,7 +590,7 @@ html[data-theme="dark"] .welcome {
 }
 
 
-/* N2 HOME R8 — theme-aware hero artwork + GPS label inside hero */
+/* NOVIA HOME R8 — theme-aware hero artwork + GPS label inside hero */
 .welcome {
   background: linear-gradient(90deg, rgba(10,24,31,.68) 0%, rgba(10,24,31,.24) 62%, rgba(10,24,31,.06) 100%),
     url("../assets/hero-house.svg") center 53% / cover no-repeat !important;
