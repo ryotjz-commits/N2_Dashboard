@@ -1,11 +1,11 @@
 (() => {
   function initSidebar() {
-    const sidebar = document.getElementById("N2Sidebar");
+    const sidebar = document.getElementById("noviaSidebar");
     const openButton = document.getElementById("sidebarOpen");
     const closeButton = document.getElementById("sidebarClose");
     const backdrop = document.getElementById("sidebarBackdrop");
     if (!sidebar || !openButton || !closeButton || !backdrop) {
-      console.error("N2 sidebar: elemen menu tidak ditemukan.");
+      console.error("NOVIA sidebar: elemen menu tidak ditemukan.");
       return;
     }
 
@@ -41,7 +41,7 @@
             item.classList.toggle("is-current", item === button);
           });
         } else {
-          console.error("N2 sidebar: tab tujuan tidak ditemukan:", button.dataset.targetTab);
+          console.error("NOVIA sidebar: tab tujuan tidak ditemukan:", button.dataset.targetTab);
         }
         close();
       });

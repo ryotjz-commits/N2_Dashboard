@@ -12,10 +12,10 @@
   // CONFIGURATION
   // =====================================
 
-  const API_URL = "https://n2.ryo-tjz.workers.dev";
-  const TOKEN_KEY = "N2-home-session-token";
+  const API_URL = "https://novia-home-api.ryo-tjz.workers.dev";
+  const TOKEN_KEY = "novia-home-session-token";
 
-  const DEVICE_NAMES = [
+  let DEVICE_NAMES = [
     "Lampu Depan",
     "Lampu Tengah",
     "Lampu Kamar",
@@ -30,13 +30,39 @@
 
   const $ = id => document.getElementById(id);
 
+  if (window.N2Devices && window.N2Devices.currentDevice) DEVICE_NAMES = window.N2Devices.currentDevice.channel_names || DEVICE_NAMES;
+  window.addEventListener("n2:devicechange", event => {
+    const device = event.detail;
+    if (device && Array.isArray(device.channel_names)) {
+      DEVICE_NAMES = device.channel_names;
+      fillChannelSelects(device);
+      activeTimers = [];
+      loadActiveTimers();
+      loadSchedules();
+    }
+  });
+  function fillChannelSelects(device) {
+    [$("timerChannel"), $("scheduleChannel")].forEach(select => {
+      if (!select) return;
+      const old = select.value;
+      select.replaceChildren();
+      (device.pins || []).forEach((pin, index) => {
+        const option = document.createElement("option");
+        option.value = String(index);
+        option.textContent = `${device.channel_names[index] || `Relay ${index + 1}`} · ${pin}`;
+        select.appendChild(option);
+      });
+      if ([...select.options].some(option => option.value === old)) select.value = old;
+    });
+  }
   let activeTimers = [];
   let serverTimeOffset = 0;
 
   let countdownInterval = null;
   let timerSyncInterval = null;
 
-  const TIMER_STORAGE_KEY = "N2_home_timer_durations";
+  const TIMER_STORAGE_KEY = "novia_home_timer_durations";
+  const timerStorageKey = () => `${TIMER_STORAGE_KEY}:${window.N2Devices?.currentDevice?.id || "esp32-main"}`;
 
   // =====================================
   // SESSION TOKEN
@@ -97,9 +123,15 @@
       headers.set("Accept", "application/json");
       headers.set("Authorization", `Bearer ${token}`);
 
-      const response = await fetch(API_URL + path, {
+      let requestPath = path;
+      let requestOptions = { ...options };
+      if (window.N2Devices && /^\/api\/(timers|schedules)$/.test(path)) requestPath += window.N2Devices.query();
+      if (window.N2Devices && requestOptions.body && /^\/api\/(control|timer|schedule)$/.test(path)) {
+        try { requestOptions.body = JSON.stringify({ ...JSON.parse(requestOptions.body), ...window.N2Devices.body() }); } catch (_) {}
+      }
+      const response = await fetch(API_URL + requestPath, {
         cache: "no-store",
-        ...options,
+        ...requestOptions,
         headers,
         signal: options.signal || controller.signal
       });
@@ -164,7 +196,7 @@
   function getTimerStorage() {
     try {
       const value = JSON.parse(
-        localStorage.getItem(TIMER_STORAGE_KEY) || "{}"
+        localStorage.getItem(timerStorageKey()) || "{}"
       );
       return value && typeof value === "object" && !Array.isArray(value)
         ? value
@@ -183,7 +215,7 @@
     };
 
     try {
-      localStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify(storage));
+      localStorage.setItem(timerStorageKey(), JSON.stringify(storage));
     } catch (error) {
       console.warn("Timer storage:", error);
     }
@@ -194,7 +226,7 @@
     delete storage[channel];
 
     try {
-      localStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify(storage));
+      localStorage.setItem(timerStorageKey(), JSON.stringify(storage));
     } catch (error) {
       console.warn("Timer storage:", error);
     }
@@ -325,7 +357,7 @@
       activeTimers = nextTimers.filter(timer =>
         Number.isInteger(timer.channel) &&
         timer.channel >= 0 &&
-        timer.channel <= 3 &&
+        timer.channel < (window.N2Devices?.currentDevice?.pins?.length || 4) &&
         Number.isFinite(timer.deadline_at)
       );
 
@@ -358,7 +390,7 @@
     if (
       !Number.isInteger(channel) ||
       channel < 0 ||
-      channel > 3 ||
+      channel >= (window.N2Devices?.currentDevice?.pins?.length || 4) ||
       !Number.isInteger(minutes) ||
       minutes < 1 ||
       minutes > 10080
@@ -378,7 +410,7 @@
       // 1. Nyalakan perangkat.
       await post("/api/control", {
         channel,
-        value: 1
+        value: 1, ...(window.N2Devices ? window.N2Devices.body() : {})
       });
 
       deviceTurnedOn = true;
@@ -450,7 +482,7 @@
     const button = $("cancelTimer");
     const channel = Number($("timerChannel")?.value);
 
-    if (!Number.isInteger(channel) || channel < 0 || channel > 3) {
+    if (!Number.isInteger(channel) || channel < 0 || channel >= (window.N2Devices?.currentDevice?.pins?.length || 4)) {
       return;
     }
 
@@ -517,7 +549,7 @@
     if (
       !Number.isInteger(channel) ||
       channel < 0 ||
-      channel > 3 ||
+      channel >= (window.N2Devices?.currentDevice?.pins?.length || 4) ||
       !onTime ||
       !offTime ||
       onTime === offTime ||
@@ -631,7 +663,12 @@
   // INITIALIZE
   // =====================================
 
-  function initialize() {
+  async function initialize() {
+    if (window.N2Devices?.ready) await window.N2Devices.ready;
+    if (window.N2Devices && window.N2Devices.currentDevice) {
+      DEVICE_NAMES = window.N2Devices.currentDevice.channel_names || DEVICE_NAMES;
+      fillChannelSelects(window.N2Devices.currentDevice);
+    }
     if (!$("automation")) return;
 
     $("startTimer")?.addEventListener("click", startTimer);
