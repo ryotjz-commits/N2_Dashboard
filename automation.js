@@ -13,7 +13,7 @@
   // =====================================
 
   const API_URL =
-    "https://novia-home-api.ryo-tjz.workers.dev";
+    "https://n2.ryo-tjz.workers.dev";
 
   const DEVICE_NAMES = [
     "Lampu Depan",
